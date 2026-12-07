@@ -1,0 +1,100 @@
+/* ===2. SIGNUP PAGE=== */
+
+.signup-page {
+    background: #f5f0ff;
+    color: #33234d;
+}
+
+.signup-page header {
+    background: linear-gradient(135deg, #45247d, #8052c7);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.signup-page main {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.signup-page .form-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(91, 54, 168, 0.12);
+}
+
+.signup-page h2,
+.signup-page h3 {
+    color: #542d91;
+}
+
+.signup-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signup-page input {
+    padding: 12px;
+    border: 1px solid #d8c9f0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.signup-page input:focus {
+    outline: none;
+    border-color: #8052c7;
+}
+
+.signup-page button {
+    padding: 12px;
+    background: #673ab7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.signup-page button:hover {
+    background: #45247d;
+}
+
+.signup-page a {
+    color: #673ab7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signup-page a:hover {
+    text-decoration: underline;
+}
+
+/* ====3. WELCOME TEXT==== */
+
+.welcome-text {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #263b63;
+}
+
+.welcome-text h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #542d91;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+}
+
+.welcome-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #6b5a82;
+    background: #eee5ff;
+    padding: 18px;
+    border-radius: 12px;
+    max-width: 550px;
+    margin: 0 auto;
+}
+

@@ -1,0 +1,723 @@
+/* === 4. DASHBOARD MAIN LAYOUT==== */
+
+.dashboard-page {
+    background: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgb(120, 170, 227) 100%);
+    color: #302448;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard-page .dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-page main.main {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+
+/* ====5. SIDEBAR==== */
+
+.dashboard-page .sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #eee8f7;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 5px 35px;
+    color: #49316c;
+}
+
+.dashboard-page .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #673ab7;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.dashboard-page .menu-heading {
+    color: #a69bb5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 10px 12px;
+}
+
+.dashboard-page .nav {
+    display: grid;
+    gap: 10px;
+}
+
+.dashboard-page .nav a {
+    text-decoration: none;
+    color: #746987;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.dashboard-page .nav a.active,
+.dashboard-page .nav a:hover {
+    background: #673ab7;
+    color: white;
+}
+
+.dashboard-page .side-footer {
+    margin-top: auto;
+    text-align: center;
+    color: #a69bb5;
+    font-size: 12px;
+    padding-top: 25px;
+}
+
+/*6. TOP NAVIGATION BAR */
+
+.dashboard-page .topbar {
+    min-height: 75px;
+    background: white;
+    border-bottom: 1px solid #eee8f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: #302448;
+}
+
+.dashboard-page .topbar h2 {
+    font-size: 18px;
+    color: #49316c;
+    margin: 0 0 5px;
+}
+
+.dashboard-page .topbar p {
+    font-size: 12px;
+    color: #988da7;
+    margin: 0;
+}
+
+.dashboard-page .logout-btn {
+    background: #eee7fa;
+    color: #673ab7;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dashboard-page .logout-btn:hover {
+    background: #673ab7;
+    color: white;
+}
+
+/* ====7. DASHBOARD CONTENT==== */
+
+.dashboard-page .content {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* =====8. WELCOME SECTION===== */
+
+.dashboard-page .welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .welcome-section h1 {
+    font-size: 28px;
+    color: #542d91;
+    margin: 0 0 9px;
+}
+
+.dashboard-page .welcome-section p {
+    color: #8c819e;
+    font-size: 14px;
+    margin: 0;
+}
+
+.dashboard-page .welcome-icon {
+    width: 55px;
+    height: 55px;
+    background: #eee7fa;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+/* ====9. SUMMARY CARDS==== */
+
+.dashboard-page .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .summary-card {
+    background: linear-gradient(135deg, #673ab7, #9670d5);
+    color: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(103, 58, 183, 0.15);
+    min-width: 0;
+}
+
+.dashboard-page .card-two {
+    background: linear-gradient(135deg, #8052c7, #b18be4);
+}
+
+.dashboard-page .card-three {
+    background: linear-gradient(135deg, #59339b, #9164c9);
+}
+
+.dashboard-page .card-four {
+    background: linear-gradient(135deg, #7951ad, #aa85d4);
+}
+
+.dashboard-page .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+.dashboard-page .card-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.dashboard-page .card-amount {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 17px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .summary-card p {
+    font-size: 12px;
+    margin-top: 9px;
+    opacity: 0.85;
+}
+
+/* ====10. COMMON PANELS===== */
+
+.dashboard-page .panel {
+    background: white;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(50, 30, 80, 0.04);
+    min-width: 0;
+}
+
+.dashboard-page .panel h2 {
+    color: #542d91;
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.dashboard-page .panel-description {
+    color: #988da7;
+    font-size: 13px;
+    margin: 0 0 22px;
+}
+
+/* ===== 11. ANALYTICS SECTION====== */
+
+.dashboard-page .analytics-section {
+    margin-bottom: 25px;
+}
+
+.dashboard-page .section-heading {
+    margin-bottom: 18px;
+}
+
+.dashboard-page .section-heading h2 {
+    color: #542d91;
+    font-size: 21px;
+    margin: 0;
+}
+
+.dashboard-page .section-heading p {
+    color: #988da7;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.dashboard-page .analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-page .chart-panel {
+    min-width: 0;
+}
+
+.dashboard-page .chart-panel h3 {
+    color: #2d5091;
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.dashboard-page .chart-container {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+/* =====12. EXPENSE FORM======= */
+
+.dashboard-page .expense-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dashboard-page .form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #59466f;
+}
+
+.dashboard-page .form-group input,
+.dashboard-page .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded3ed;
+    border-radius: 8px;
+    background: #fdfcff;
+    font-size: 14px;
+    color: #302448;
+}
+
+.dashboard-page .form-group input:focus,
+.dashboard-page .form-group select:focus {
+    outline: none;
+    border-color: #8052c7;
+    box-shadow: 0 0 0 3px rgba(128, 82, 199, 0.10);
+}
+
+.dashboard-page .add-btn {
+    grid-column: 1 / -1;
+    background: #673ab7;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dashboard-page .add-btn:hover {
+    background: #45247d;
+}
+
+/* ===== 13. MESSAGES======= */
+
+.dashboard-page #message {
+    margin-top: 14px;
+    color: #673ab7;
+    font-size: 13px;
+}
+
+/* ======== 14. RECENT TRANSACTIONS====== */
+
+.dashboard-page .transaction-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-page .transaction-label {
+    background: #eee7fa;
+    color: #673ab7;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.dashboard-page #expense-list {
+    margin-top: 15px;
+}
+
+.dashboard-page #expense-list > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #f0ebf6;
+    font-size: 13px;
+}
+
+.dashboard-page #expense-list > div p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page #expense-list button {
+    background: #fcebed;
+    color: #c44b61;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.dashboard-page #expense-list button:hover {
+    background: #f5d5dc;
+}
+
+/* ====15. DASHBOARD FOOTER======== */
+
+.dashboard-page .dashboard-footer {
+    text-align: center;
+    color: #988da7;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* ======16. TABLET RESPONSIVE DESIGN====== */
+
+@media (max-width: 1000px) {
+
+    .dashboard-page .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =======17. MOBILE RESPONSIVE DESIGN====== */
+
+@media (max-width: 750px) {
+
+    .dashboard-page .dashboard {
+        display: block;
+    }
+
+    .dashboard-page .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .dashboard-page .brand {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-page .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .nav a {
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .dashboard-page .side-footer {
+        display: none;
+    }
+
+    .dashboard-page .content {
+        padding: 20px 14px;
+    }
+
+    .dashboard-page .topbar {
+        padding: 15px;
+    }
+
+    .dashboard-page .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-page .chart-container {
+        height: 230px;
+    }
+}
+
+/* ====18. SMALL MOBILE SCREENS======== */
+
+@media (max-width: 500px) {
+
+    .dashboard-page .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .transaction-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-page .panel {
+        padding: 17px;
+    }
+
+    .dashboard-page .welcome-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .dashboard-page .topbar h2 {
+        font-size: 16px;
+    }
+}
+
+/* Expense Report Table */
+.dashboard-page .report-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.dashboard-page .report-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    border: 1px solid #d8cce8;
+    font-size: 14px;
+}
+
+.dashboard-page .report-table th,
+.dashboard-page .report-table td {
+    border: 1px solid #d8cce8;
+    padding: 12px 14px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.dashboard-page .report-table thead th {
+    background-color: #eee5fa;
+    color: #542d91;
+    font-weight: 700;
+}
+
+.dashboard-page .report-table tbody tr:nth-child(even) {
+    background-color: #faf8fd;
+}
+
+.dashboard-page .report-table tbody tr:hover {
+    background-color: #f1eafa;
+}
+
+.dashboard-page .report-table tfoot th {
+    background-color: #e8dcf7;
+    color: #542d91;
+    font-weight: bold;
+}
+
+.dashboard-page .report-table .report-total-cell {
+    font-weight: bold;
+    color: #673ab7;
+}
+.menu-item {
+    display: block;
+    padding: 18px 25px;
+    margin-top: 15px;
+    border-radius: 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.menu-item:hover {
+    background: #eee2ff;
+    color: #542d91;
+}
+/* Recent Transaction Arrangement */
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 15px;
+    border-bottom: 1px solid #e5dff0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.expense-details {
+    flex: 1;
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.update-btn,
+.delete-btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.update-btn {
+    background: #673ab7;
+    color: white;
+}
+
+.delete-btn {
+    background: #f5e5e5;
+    color: #a52a2a;
+}
+
+.update-btn:hover {
+    background: #512da8;
+}
+
+.delete-btn:hover {
+    background: #f0cccc;
+}
+
+/* Mobile arrangement */
+
+@media (max-width: 600px) {
+    .expense-item {
+        flex-wrap: wrap;
+    }
+
+    .expense-details {
+        width: 100%;
+    }
+}
+
+/* Update Expense Modal */
+
+.dashboard-page .update-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(35, 20, 55, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.dashboard-page .update-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.dashboard-page .update-modal-content h2 {
+    color: #542d91;
+    margin-bottom: 8px;
+}
+
+.dashboard-page .update-modal-content p {
+    color: #988da7;
+    margin-bottom: 20px;
+}
+
+.dashboard-page .update-modal-content label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #59466f;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.dashboard-page .update-modal-content input,
+.dashboard-page .update-modal-content select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded3ed;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.dashboard-page .update-modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.dashboard-page .update-modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dashboard-page .save-update-btn {
+    background: #673ab7;
+    color: white;
+}
+
+.dashboard-page .save-update-btn:hover {
+    background: #45247d;
+}
+
+.dashboard-page .cancel-update-btn {
+    background: #eee7fa;
+    color: #542d91;
+}
+
+.dashboard-page .cancel-update-btn:hover {
+    background: #ded1f1;
+}
