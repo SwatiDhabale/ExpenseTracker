@@ -30,8 +30,13 @@
         <nav class="nav">
             <a href="#" class="active">▣ Dashboard</a>
             <a href="#add-expense">＋ Add Expense</a>
-            <a href="#recent-expenses">▤ Transactions</a>
-            <a href="#expense-report">📄 Report</a>
+            <a href="{{ url_for('transactions') }}">
+        ▤ Transactions
+    </a>
+
+    <a href="{{ url_for('reports') }}">
+        📄 Reports
+    </a>
             <a href="#analytics">▥ Analytics</a>
         </nav>
 
