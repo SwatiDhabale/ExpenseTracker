@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import sqlite3
@@ -9,7 +12,9 @@ from flask import(
 from werkzeug.security import generate_password_hash,check_password_hash
 
 app = Flask(__name__)
-app.config["SECRET_KEY"]="expense-tracker-demo-secret-key"
+app.config["SECRET_KEY"]=os.getenv("SECRET_KEY")
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("SECRET_KEY is missing!")
 app.config["DATABASE"]="expenses.db"
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
