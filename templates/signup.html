@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="signup-page">
+
+    <header>
+        <h1> AI Assisted Personal Expense Tracker</h1>
+        <p>Manage your money, track your spending!</p>
+    </header>
+
+    <main>
+        <section class="form-section">
+            {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+            <p class="message">{{ message }}</p>
+            {% endfor %}
+            {% endwith %}
+            <div class="welcome-text">
+            <h1>Welcome to Expense Tracker</h1>
+            <p class="welcome-description">
+            Track your daily expenses, manage your spending,
+            and understand where your money goes — all in one place.
+            </p>
+            </div>
+
+            <hr>
+
+            <h2>Create Your Account</h2>
+            <p>Sign up to start managing your expenses.</p>
+
+            <form method="POST" action="{{ url_for('signup') }}">
+
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                       placeholder="Enter username" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Create a password" required>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <p>Already have an account?
+                <a href="{{ url_for('login') }}">Sign In</a>
+            </p>
+
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Manage Your Money</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="landing-page">
+
+    <header class="landing-header">
+        <a href="/" class="landing-logo">
+            <span>₹</span> Expense Tracker
+        </a>
+
+        <nav class="landing-nav">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="/login" class="login-link">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+                <p class="hero-tag">SMART PERSONAL FINANCE MANAGEMENT</p>
+
+                <h1>
+                    Take Control of
+                    <span>Your Expenses</span>
+                </h1>
+
+                <p class="hero-description">
+                    Track your daily expenses, organise your spending
+                    and understand where your money goes.
+                    Make smarter financial decisions with ease.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/signup" class="get-started-btn">
+                        Get Started →
+                    </a>
+
+                    
+                </div>
+            </div>
+
+            <div class="hero-image">
+    <img src="{{ url_for('static', filename='expense_tracker.jpeg') }}"
+         alt="Expense Tracker">
+</div>
+
+        </section>
+
+        <section class="features-section" id="features">
+            <h2>Everything You Need to Manage Expenses</h2>
+            <p class="section-description">
+                Simple tools to help you understand your spending.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div>💸</div>
+                    <h3>Easy Expense Tracking</h3>
+                    <p>Record and manage your daily expenses easily.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div>📂</div>
+                    <h3>Expense Categorisation</h3>
+                    <p>Organise expenses into different categories.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div>📈</div>
+                    <h3>Visual Reports</h3>
+                    <p>Understand your spending through charts and reports.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div>✨</div>
+                    <h3>Smart AI Assistance</h3>
+                    <p>AI-powered expense extraction and analysis planned for a future update.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About Expense Tracker</h2>
+            <p>
+                Expense Tracker is a personal finance management
+                application designed to help users record, organise
+                and analyse their daily expenses in one place.
+                It aims to make expense management simple and effective.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="landing-footer">
+        © 2026 Personal Expense Tracker | Manage Your Expenses Smartly 💜
+    </footer>
+
+</body>
+</html>
