@@ -1,8 +1,8 @@
+
 // =====================================
-// PERSONAL EXPENSE TRACKER DASHBOARD
+// EXPENSEFLOW DASHBOARD
 // =====================================
 
-// Get HTML elements
 const expenseForm = document.getElementById("expense-form");
 const categorySelect = document.getElementById("category");
 const expenseList = document.getElementById("expense-list");
@@ -13,7 +13,11 @@ let allExpenses = [];
 let monthlyChart = null;
 let categoryChart = null;
 
-// Currency formatting
+
+// =====================================
+// CURRENCY FORMATTING
+// =====================================
+
 function formatCurrency(amount) {
     return "₹" + Number(amount || 0).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
@@ -21,9 +25,25 @@ function formatCurrency(amount) {
     });
 }
 
-// Get local date in YYYY-MM-DD format
+
+// =====================================
+// DATE FORMATTING
+// =====================================
+
+function formatDate(dateString) {
+    if (!dateString) return "—";
+
+    const parts = String(dateString).split("-");
+
+    if (parts.length !== 3) return dateString;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+
 function getLocalDate() {
     const date = new Date();
+
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
@@ -31,7 +51,11 @@ function getLocalDate() {
     return `${year}-${month}-${day}`;
 }
 
-// Check login
+
+// =====================================
+// LOGIN CHECK
+// =====================================
+
 async function checkLogin(response) {
     if (response.status === 401) {
         window.location.href = "/login";
@@ -40,6 +64,7 @@ async function checkLogin(response) {
 
     return true;
 }
+
 
 // =====================================
 // LOAD CATEGORIES
@@ -51,7 +76,7 @@ async function loadCategories() {
     if (!await checkLogin(response)) return;
 
     if (!response.ok) {
-        throw new Error("Could not load categories");
+        throw new Error("Could not load categories.");
     }
 
     const categories = await response.json();
@@ -69,6 +94,7 @@ async function loadCategories() {
     });
 }
 
+
 // =====================================
 // LOAD EXPENSES
 // =====================================
@@ -79,7 +105,7 @@ async function loadExpenses() {
     if (!await checkLogin(response)) return;
 
     if (!response.ok) {
-        throw new Error("Could not load expenses");
+        throw new Error("Could not load expenses.");
     }
 
     const expenses = await response.json();
@@ -90,69 +116,83 @@ async function loadExpenses() {
     updateDashboard(expenses);
 }
 
+
 // =====================================
 // DISPLAY RECENT TRANSACTIONS
 // =====================================
 
 function displayExpenses(expenses) {
+
     expenseList.innerHTML = "";
 
-    if (expenses.length === 0) {
-        expenseList.textContent = "No expenses added yet.";
+    if (!expenses || expenses.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.className = "empty-transactions";
+        cell.textContent = "No expenses added yet.";
+
+        row.appendChild(cell);
+        expenseList.appendChild(row);
+
         return;
     }
 
-    const sortedExpenses = [...expenses].sort((a, b) =>
-        String(b.spent_on).localeCompare(String(a.spent_on))
-    );
+    // Sort by date, newest first.
+    // If dates match, show the latest transaction ID first.
 
-    sortedExpenses.forEach(expense => {
-        const item = document.createElement("div");
-        item.className = "expense-item";
+    const sortedExpenses = [...expenses].sort((a, b) => {
 
-        const details = document.createElement("p");
-        details.className = "expense-details";
+        const dateCompare = String(b.spent_on || "")
+            .localeCompare(String(a.spent_on || ""));
 
-        details.textContent =
-            `${expense.description} - ` +
-            `${formatCurrency(expense.amount)} - ` +
-            `${expense.category.name} - ` +
-            `${expense.spent_on}`;
+        if (dateCompare !== 0) {
+            return dateCompare;
+        }
 
-        const actions = document.createElement("div");
-        actions.className = "expense-actions";
+        return Number(b.id || 0) - Number(a.id || 0);
+    });
 
-        const updateButton = document.createElement("button");
-        updateButton.textContent = "Update";
-        updateButton.className = "update-btn";
+    // Display only the latest seven transactions.
 
-        updateButton.addEventListener("click", () => {
-            updateExpense(expense.id);
-        });
+    const recentExpenses = sortedExpenses.slice(0, 7);
 
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
+    recentExpenses.forEach(expense => {
 
-        deleteButton.addEventListener("click", () => {
-            deleteExpense(expense.id);
-        });
+        const row = document.createElement("tr");
 
-        actions.appendChild(updateButton);
-        actions.appendChild(deleteButton);
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(expense.spent_on);
 
-        item.appendChild(details);
-        item.appendChild(actions);
+        const descriptionCell = document.createElement("td");
+        descriptionCell.textContent = expense.description || "—";
 
-        expenseList.appendChild(item);
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent =
+            expense.category?.name || "Other";
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = formatCurrency(expense.amount);
+        amountCell.className = "recent-amount";
+
+        row.appendChild(dateCell);
+        row.appendChild(descriptionCell);
+        row.appendChild(categoryCell);
+        row.appendChild(amountCell);
+
+        expenseList.appendChild(row);
     });
 }
 
+
 // =====================================
-// UPDATE SUMMARY CARDS
+// UPDATE DASHBOARD SUMMARY
 // =====================================
 
 function updateDashboard(expenses) {
+
     const today = getLocalDate();
 
     const currentDate = new Date();
@@ -164,6 +204,7 @@ function updateDashboard(expenses) {
     let todayTotal = 0;
 
     expenses.forEach(expense => {
+
         const amount = Number(expense.amount) || 0;
 
         total += amount;
@@ -172,10 +213,8 @@ function updateDashboard(expenses) {
             todayTotal += amount;
         }
 
-        // Calculate current month expenses
-        const expenseDate = new Date(
-            expense.spent_on + "T00:00:00"
-        );
+        const expenseDate =
+            new Date(expense.spent_on + "T00:00:00");
 
         if (
             !isNaN(expenseDate.getTime()) &&
@@ -188,39 +227,26 @@ function updateDashboard(expenses) {
 
     totalExpenses.textContent = formatCurrency(total);
 
-    const monthlyElement =
-        document.getElementById("monthly-expenses");
+    document.getElementById("monthly-expenses")
+        .textContent = formatCurrency(monthlyTotal);
 
-    const todayElement =
-        document.getElementById("today-expenses");
+    document.getElementById("today-expenses")
+        .textContent = formatCurrency(todayTotal);
 
-    const transactionElement =
-        document.getElementById("total-transactions");
+    document.getElementById("total-transactions")
+        .textContent = expenses.length;
 
-    if (monthlyElement) {
-        monthlyElement.textContent =
-            formatCurrency(monthlyTotal);
-    }
-
-    if (todayElement) {
-        todayElement.textContent =
-            formatCurrency(todayTotal);
-    }
-
-    if (transactionElement) {
-        transactionElement.textContent = expenses.length;
-    }
-
-    // Update charts
     updateMonthlyChart(expenses);
     updateCategoryChart(expenses);
 }
 
+
 // =====================================
-// MONTHLY EXPENSE CHART
+// MONTHLY EXPENSE BAR CHART
 // =====================================
 
 function updateMonthlyChart(expenses) {
+
     const canvas = document.getElementById("monthlyChart");
 
     if (!canvas || typeof Chart === "undefined") return;
@@ -230,8 +256,10 @@ function updateMonthlyChart(expenses) {
 
     const today = new Date();
 
-    // Last six months including current month
+    // Show the last six months.
+
     for (let i = 5; i >= 0; i--) {
+
         const date = new Date(
             today.getFullYear(),
             today.getMonth() - i,
@@ -251,9 +279,9 @@ function updateMonthlyChart(expenses) {
         let total = 0;
 
         expenses.forEach(expense => {
-            const expenseDate = new Date(
-                expense.spent_on + "T00:00:00"
-            );
+
+            const expenseDate =
+                new Date(expense.spent_on + "T00:00:00");
 
             if (
                 !isNaN(expenseDate.getTime()) &&
@@ -272,6 +300,7 @@ function updateMonthlyChart(expenses) {
     }
 
     monthlyChart = new Chart(canvas, {
+
         type: "bar",
 
         data: {
@@ -305,11 +334,13 @@ function updateMonthlyChart(expenses) {
     });
 }
 
+
 // =====================================
-// CATEGORY-WISE EXPENSE CHART
+// CATEGORY-WISE DOUGHNUT CHART
 // =====================================
 
 function updateCategoryChart(expenses) {
+
     const canvas = document.getElementById("categoryChart");
 
     if (!canvas || typeof Chart === "undefined") return;
@@ -317,6 +348,7 @@ function updateCategoryChart(expenses) {
     const categoryTotals = {};
 
     expenses.forEach(expense => {
+
         const categoryName =
             expense.category?.name || "Other";
 
@@ -334,6 +366,7 @@ function updateCategoryChart(expenses) {
     }
 
     categoryChart = new Chart(canvas, {
+
         type: "doughnut",
 
         data: {
@@ -370,30 +403,34 @@ function updateCategoryChart(expenses) {
     });
 }
 
+
 // =====================================
 // ADD NEW EXPENSE
 // =====================================
 
 expenseForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const expense = {
+
         description:
-            document.getElementById("description").value,
+            document.getElementById("description").value.trim(),
 
         amount:
             document.getElementById("amount").value,
 
         spent_on:
-            document.getElementById("spent_on").value ||
-            getLocalDate(),
+            document.getElementById("spent_on").value || getLocalDate(),
 
         category_id:
             Number(categorySelect.value)
     };
 
     try {
+
         const response = await fetch("/api/expenses", {
+
             method: "POST",
 
             headers: {
@@ -408,340 +445,48 @@ expenseForm.addEventListener("submit", async function(event) {
         const result = await response.json();
 
         if (!response.ok) {
+
             message.textContent =
                 result.error || "Could not add expense.";
 
             return;
         }
 
-        message.textContent =
-            "Expense added successfully!";
+        message.textContent = "Expense added successfully!";
 
         expenseForm.reset();
 
+        // Reload transactions, summary cards and charts.
+
         await loadExpenses();
-        await loadExpenseReport();
 
     } catch (error) {
-        console.error(error);
+
+        console.error("Add expense error:", error);
 
         message.textContent =
             "Unable to connect to the backend.";
     }
 });
-// =====================================
-// UPDATE EXPENSE USING CUSTOM MODAL
-// =====================================
 
-let currentEditingExpenseId = null;
-
-const updateModal = document.getElementById("updateModal");
-const updateForm = document.getElementById("updateExpenseForm");
-const editCategory = document.getElementById("edit-category");
-
-// Open update form
-async function updateExpense(id) {
-
-    try {
-        const response = await fetch(`/api/expenses/${id}`);
-
-        if (!await checkLogin(response)) return;
-
-        if (!response.ok) {
-            message.textContent = "Could not load expense.";
-            return;
-        }
-
-        const expense = await response.json();
-
-        currentEditingExpenseId = id;
-
-        document.getElementById("edit-description").value =
-            expense.description;
-
-        document.getElementById("edit-amount").value =
-            expense.amount;
-
-        document.getElementById("edit-date").value =
-            expense.spent_on;
-
-        // Load existing categories
-        editCategory.innerHTML = "";
-
-        Array.from(categorySelect.options).forEach(option => {
-            if (option.value) {
-                const newOption = option.cloneNode(true);
-                editCategory.appendChild(newOption);
-            }
-        });
-
-        editCategory.value = expense.category.id;
-
-        // Show modal
-        updateModal.style.display = "flex";
-
-    } catch (error) {
-        console.error(error);
-        message.textContent = "Unable to load expense.";
-    }
-}
-
-// Save updated expense
-updateForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const updatedExpense = {
-        description:
-            document.getElementById("edit-description").value,
-
-        amount:
-            document.getElementById("edit-amount").value,
-
-        spent_on:
-            document.getElementById("edit-date").value,
-
-        category_id:
-            Number(editCategory.value)
-    };
-
-    try {
-        const response = await fetch(
-            `/api/expenses/${currentEditingExpenseId}`,
-            {
-                method: "PATCH",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify(updatedExpense)
-            }
-        );
-
-        if (!await checkLogin(response)) return;
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            message.textContent =
-                result.error || "Could not update expense.";
-            return;
-        }
-
-        updateModal.style.display = "none";
-
-        message.textContent =
-            "Expense updated successfully!";
-
-        await loadExpenses();
-        await loadExpenseReport();
-
-    } catch (error) {
-        console.error(error);
-        message.textContent = "Unable to update expense.";
-    }
-});
-
-// Cancel button
-document.getElementById("cancelUpdate").addEventListener("click", () => {
-    updateModal.style.display = "none";
-});
-
-// Close when clicking outside the form
-updateModal.addEventListener("click", (event) => {
-    if (event.target === updateModal) {
-        updateModal.style.display = "none";
-    }
-});
 
 // =====================================
-// DELETE EXPENSE
-// =====================================
-
-async function deleteExpense(id) {
-    try {
-        const response = await fetch(
-            `/api/expenses/${id}`,
-            {
-                method: "DELETE"
-            }
-        );
-
-        if (!await checkLogin(response)) return;
-
-        if (response.ok) {
-            message.textContent =
-                "Expense deleted successfully!";
-
-            await loadExpenses();
-
-        } else {
-            message.textContent =
-                "Could not delete expense.";
-        }
-
-    } catch (error) {
-        console.error(error);
-
-        message.textContent =
-            "Unable to connect to the backend.";
-    }
-}
-async function loadExpenseReport() {
-    const head = document.getElementById("report-head");
-    const body = document.getElementById("report-body");
-    const foot = document.getElementById("report-foot");
-
-    try {
-        const [categoryResponse, expenseResponse] = await Promise.all([
-            fetch("/api/categories"),
-            fetch("/api/expenses")
-        ]);
-
-        if (!await checkLogin(categoryResponse)) return;
-        if (!await checkLogin(expenseResponse)) return;
-
-        const categories = await categoryResponse.json();
-        const expenses = await expenseResponse.json();
-
-        const formatMoney = amount =>
-            "₹" + Number(amount).toLocaleString("en-IN", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
-        // Create table headings
-        head.innerHTML = "";
-
-        const headerRow = document.createElement("tr");
-
-        ["Date", ...categories.map(category => category.name), "Total"]
-            .forEach(name => {
-                const th = document.createElement("th");
-                th.textContent = name;
-                headerRow.appendChild(th);
-            });
-
-        head.appendChild(headerRow);
-
-        // Group expenses by date and category
-        const grouped = {};
-
-        expenses.forEach(expense => {
-            const date = expense.spent_on;
-            const category = expense.category.name;
-            const amount = Number(expense.amount);
-
-            if (!grouped[date]) {
-                grouped[date] = {};
-            }
-
-            grouped[date][category] =
-                (grouped[date][category] || 0) + amount;
-        });
-
-        const dates = Object.keys(grouped).sort().reverse();
-
-        const categoryTotals = {};
-        categories.forEach(category => {
-            categoryTotals[category.name] = 0;
-        });
-
-        let grandTotal = 0;
-
-        // Create date-wise rows
-        body.innerHTML = "";
-
-        if (dates.length === 0) {
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
-
-            cell.colSpan = categories.length + 2;
-            cell.textContent = "No expenses recorded yet.";
-
-            row.appendChild(cell);
-            body.appendChild(row);
-        }
-
-        dates.forEach(date => {
-            const row = document.createElement("tr");
-
-            const dateCell = document.createElement("td");
-            dateCell.textContent = date.split("-").reverse().join("/");
-            row.appendChild(dateCell);
-
-            let dailyTotal = 0;
-
-            categories.forEach(category => {
-                const name = category.name;
-                const amount = grouped[date][name] || 0;
-
-                const cell = document.createElement("td");
-                cell.textContent = amount > 0
-                    ? formatMoney(amount)
-                    : "—";
-
-                row.appendChild(cell);
-
-                categoryTotals[name] += amount;
-                dailyTotal += amount;
-            });
-
-            const totalCell = document.createElement("td");
-            totalCell.textContent = formatMoney(dailyTotal);
-            totalCell.className = "report-total-cell";
-
-            row.appendChild(totalCell);
-            body.appendChild(row);
-
-            grandTotal += dailyTotal;
-        });
-
-        // Create bottom totals row
-        foot.innerHTML = "";
-
-        const totalRow = document.createElement("tr");
-
-        const labelCell = document.createElement("th");
-        labelCell.textContent = "Total";
-        totalRow.appendChild(labelCell);
-
-        categories.forEach(category => {
-            const cell = document.createElement("th");
-            cell.textContent = formatMoney(
-                categoryTotals[category.name]
-            );
-            totalRow.appendChild(cell);
-        });
-
-        const grandTotalCell = document.createElement("th");
-        grandTotalCell.textContent = formatMoney(grandTotal);
-        totalRow.appendChild(grandTotalCell);
-
-        foot.appendChild(totalRow);
-
-    } catch (error) {
-        console.error("Report loading error:", error);
-        body.innerHTML = "<tr><td>Unable to load report.</td></tr>";
-    }
-}
-
-// =====================================
-// START APPLICATION
+// START DASHBOARD
 // =====================================
 
 async function startApp() {
+
     try {
+
         await loadCategories();
         await loadExpenses();
-        await loadExpenseReport();
 
     } catch (error) {
-        console.error(error);
+
+        console.error("Dashboard loading error:", error);
 
         message.textContent =
-            "Unable to connect to the backend.";
+            "Unable to load dashboard data.";
     }
 }
 

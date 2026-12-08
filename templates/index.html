@@ -3,23 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Expense Tracker Dashboard</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body class="dashboard-page">
-
 <div class="dashboard">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-
         <div class="brand">
             <span class="brand-icon">₹</span>
             <span>Expense Tracker</span>
@@ -30,13 +26,8 @@
         <nav class="nav">
             <a href="#" class="active">▣ Dashboard</a>
             <a href="#add-expense">＋ Add Expense</a>
-            <a href="{{ url_for('transactions') }}">
-        ▤ Transactions
-    </a>
-
-    <a href="{{ url_for('reports') }}">
-        📄 Reports
-    </a>
+            <a href="{{ url_for('transactions') }}">▤ Transactions</a>
+            <a href="{{ url_for('reports') }}">📄 Reports</a>
             <a href="#analytics">▥ Analytics</a>
         </nav>
 
@@ -44,7 +35,6 @@
             <span>Personal Expense Manager</span>
             <p>Manage your money smartly!</p>
         </div>
-
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -52,39 +42,28 @@
 
         <!-- TOPBAR -->
         <header class="topbar">
-
             <div>
-                <h2>Dashboard Overview</h2>
-                <p>Welcome to your expense management system</p>
+                <h2>Your Finances at a Glance</h2>
+<p>Track your spending. Understand your finances. Make smarter decisions.</p>
             </div>
 
-            <form method="POST"
-                  action="{{ url_for('logout') }}">
-                <button type="submit" class="logout-btn">
-                    Sign Out ↗
-                </button>
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-btn">Sign Out ↗</button>
             </form>
-
         </header>
 
         <section class="content">
 
             <!-- WELCOME -->
             <div class="welcome-section">
-
                 <div>
                     <h1>
-                        Welcome back,
+                        Welcome,
                         {{ session.get('username', 'User') }}!
                     </h1>
-
-                    <p>
-                        Track your expenses and manage your budget easily.
-                    </p>
+                    <p>Track your expenses and manage your budget easily.</p>
                 </div>
-
                 <div class="welcome-icon">💜</div>
-
             </div>
 
             <!-- SUMMARY CARDS -->
@@ -95,11 +74,7 @@
                         <span>Total Expenses</span>
                         <span class="card-icon">₹</span>
                     </div>
-
-                    <div class="card-amount" id="total-expenses">
-                        ₹0.00
-                    </div>
-
+                    <div class="card-amount" id="total-expenses">₹0.00</div>
                     <p>Your recorded spending</p>
                 </div>
 
@@ -108,11 +83,7 @@
                         <span>This Month</span>
                         <span class="card-icon">📅</span>
                     </div>
-
-                    <div class="card-amount" id="monthly-expenses">
-                        ₹0.00
-                    </div>
-
+                    <div class="card-amount" id="monthly-expenses">₹0.00</div>
                     <p>Monthly spending</p>
                 </div>
 
@@ -121,11 +92,7 @@
                         <span>Today's Expenses</span>
                         <span class="card-icon">📊</span>
                     </div>
-
-                    <div class="card-amount" id="today-expenses">
-                        ₹0.00
-                    </div>
-
+                    <div class="card-amount" id="today-expenses">₹0.00</div>
                     <p>Today's spending</p>
                 </div>
 
@@ -134,11 +101,7 @@
                         <span>Transactions</span>
                         <span class="card-icon">🧾</span>
                     </div>
-
-                    <div class="card-amount" id="total-transactions">
-                        0
-                    </div>
-
+                    <div class="card-amount" id="total-transactions">0</div>
                     <p>Total recorded transactions</p>
                 </div>
 
@@ -146,7 +109,6 @@
 
             <!-- ANALYTICS -->
             <section id="analytics" class="analytics-section">
-
                 <div class="section-heading">
                     <div>
                         <h2>Expense Analytics</h2>
@@ -156,45 +118,32 @@
 
                 <div class="analytics-grid">
 
-                    <!-- MONTHLY CHART -->
                     <div class="panel chart-panel">
-
                         <h3>Monthly Expenses</h3>
-
                         <p class="panel-description">
                             Your monthly spending overview
                         </p>
-
                         <div class="chart-container">
                             <canvas id="monthlyChart"></canvas>
                         </div>
-
                     </div>
 
-                    <!-- CATEGORY CHART -->
                     <div class="panel chart-panel">
-
                         <h3>Category-wise Expenses</h3>
-
                         <p class="panel-description">
                             Spending by expense category
                         </p>
-
                         <div class="chart-container">
                             <canvas id="categoryChart"></canvas>
                         </div>
-
                     </div>
 
                 </div>
-
             </section>
 
             <!-- ADD EXPENSE -->
             <section class="panel" id="add-expense">
-
                 <h2>＋ Add New Expense</h2>
-
                 <p class="panel-description">
                     Enter your expense details below.
                 </p>
@@ -202,10 +151,7 @@
                 <form id="expense-form" class="expense-form">
 
                     <div class="form-group">
-                        <label for="description">
-                            Description
-                        </label>
-
+                        <label for="description">Description</label>
                         <input type="text"
                                id="description"
                                placeholder="Example: Bought groceries"
@@ -213,10 +159,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="amount">
-                            Amount (₹)
-                        </label>
-
+                        <label for="amount">Amount (₹)</label>
                         <input type="number"
                                id="amount"
                                placeholder="Enter amount"
@@ -226,92 +169,56 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="spent_on">
-                            Date
-                        </label>
-
-                        <input type="date"
-                               id="spent_on"
-                               required>
+                        <label for="spent_on">Date</label>
+                        <input type="date" id="spent_on" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="category">
-                            Category
-                        </label>
-
+                        <label for="category">Category</label>
                         <select id="category" required>
-                            <option value="">
-                                Select category
-                            </option>
+                            <option value="">Select category</option>
                         </select>
                     </div>
 
-                    <button type="submit" class="add-btn">
-                        + Add Expense
-                    </button>
-
+                    <button type="submit" class="add-btn">+ Add Expense</button>
                 </form>
 
                 <p id="message"></p>
-
             </section>
 
             <!-- RECENT TRANSACTIONS -->
             <section class="panel" id="recent-expenses">
-
                 <div class="transaction-heading">
-
                     <div>
                         <h2>Recent Transactions</h2>
-
                         <p class="panel-description">
-                            View your recorded expense history.
+                            Your seven most recent recorded expenses.
                         </p>
                     </div>
 
-                    <span class="transaction-label">
-                        Expense History
-                    </span>
-
+                    <a href="{{ url_for('transactions') }}"
+                       class="view-all-transactions">
+                        View All Transactions →
+                    </a>
                 </div>
 
-                <div id="expense-list">
-                    <p>Loading expenses...</p>
-                </div>
-
-            </section>
-            <!-- DATE-WISE AND CATEGORY-WISE EXPENSE REPORT -->
-            <section class="panel" id="expense-report">
-
-                <h2>Expense Report</h2>
-
-                <p class="panel-description">
-                    Date-wise and category-wise breakdown of your expenses.
-                </p>
-
-                <div class="report-table-container">
-
-                    <table class="report-table">
-
-                        <thead id="report-head">
-                            <!-- Category headings added using JavaScript -->
-                        </thead>
-
-                        <tbody id="report-body">
+                <div class="recent-table-container">
+                    <table class="recent-table">
+                        <thead>
                             <tr>
-                                <td>Loading report...</td>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-list">
+                            <tr>
+                                <td colspan="4">Loading transactions...</td>
                             </tr>
                         </tbody>
-
-                        <tfoot id="report-foot">
-                            <!-- Category totals and grand total -->
-                        </tfoot>
-
                     </table>
-
                 </div>
-
             </section>
 
             <!-- FOOTER -->
@@ -323,48 +230,9 @@
             </footer>
 
         </section>
-
     </main>
-
-</div>
-<!-- Update Expense Modal -->
-<div id="updateModal" class="update-modal">
-    <div class="update-modal-content">
-
-        <h2>Update Expense</h2>
-        <p>Edit your expense details below.</p>
-
-        <form id="updateExpenseForm">
-
-            <label>Description</label>
-            <input type="text" id="edit-description" required>
-
-            <label>Amount (₹)</label>
-            <input type="number" id="edit-amount"
-                   min="0.01" step="0.01" required>
-
-            <label>Date</label>
-            <input type="date" id="edit-date" required>
-
-            <label>Category</label>
-            <select id="edit-category" required></select>
-
-            <div class="update-modal-buttons">
-                <button type="submit" class="save-update-btn">
-                    Save Changes
-                </button>
-
-                <button type="button" id="cancelUpdate"
-                        class="cancel-update-btn">
-                    Cancel
-                </button>
-            </div>
-
-        </form>
-    </div>
 </div>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
