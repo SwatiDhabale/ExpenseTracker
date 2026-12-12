@@ -66,6 +66,8 @@
                 <div class="welcome-icon">💜</div>
             </div>
 
+
+
             <!-- SUMMARY CARDS -->
             <div class="summary-cards">
 
@@ -106,6 +108,78 @@
                 </div>
 
             </div>
+            
+            <!-- AI SMART EXPENSE ENTRY -->
+            <section class="panel ai-expense-section" id="ai-expense">
+                <div class="ai-expense-heading">
+                    <div>
+                        <h2>✨ AI Smart Expense Entry</h2>
+                        <p class="panel-description">
+                            Describe your expenses in everyday language.
+                    
+                        </p>
+                    </div>
+                    
+                </div>
+
+                <form id="ai-expense-form">
+                    <div class="form-group">
+                        <label for="ai-expense-text">
+                            What did you spend on?
+                        </label>
+
+                        <textarea
+                            id="ai-expense-text"
+                            rows="3"
+                            maxlength="3000"
+                            placeholder="Example: I spent ₹150 on breakfast, ₹80 on bus fare and ₹500 on groceries today."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" id="ai-extract-btn" class="add-btn">
+                        ✨ Extract Expenses
+                    </button>
+                </form>
+
+                <p id="ai-expense-message" role="status"></p>
+
+                <!-- REVIEW DETECTED EXPENSES -->
+                <div id="ai-review-section" hidden>
+                    <h3>Review Detected Expenses</h3>
+                    <p class="panel-description">
+                        Check and edit the details before saving.
+                    </p>
+
+                    <div class="recent-table-container">
+                        <table class="recent-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount (₹)</th>
+                                    <th>Category</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ai-expense-list"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="ai-review-footer">
+                        <strong>
+                            Total: ₹<span id="ai-expense-total">0.00</span>
+                        </strong>
+
+                        <button
+                            type="button"
+                            id="ai-save-expenses"
+                            class="add-btn"
+                        >
+                            Save Expenses
+                        </button>
+                    </div>
+                </div>
+            </section>
 
             <!-- ANALYTICS -->
             <section id="analytics" class="analytics-section">
