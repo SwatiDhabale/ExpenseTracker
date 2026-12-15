@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Reports | ExpenseFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reports.css') }}">
+</head>
+
+<body class="dashboard-page">
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">₹</span>
+            <span>ExpenseFlow</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="nav">
+            <a href="{{ url_for('home') }}">▣ Dashboard</a>
+            <a href="{{ url_for('home') }}#add-expense">＋ Add Expense</a>
+            <a href="{{ url_for('transactions') }}">▤ Transactions</a>
+            <a href="{{ url_for('reports') }}" class="active">📄 Reports</a>
+        </nav>
+
+        <div class="side-footer">Personal Expense Tracker</div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Expense Reports</h2>
+                <p>Analyse and download your spending report</p>
+            </div>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Expense Reports</h1>
+                    <p>
+                        Welcome, {{ username }}!
+                        Understand your spending habits.
+                    </p>
+                </div>
+                <div class="welcome-icon">📊</div>
+            </div>
+
+            <!-- REPORT FILTER -->
+            <section class="panel report-filter">
+                <div>
+                    <h2>Choose Report Period</h2>
+                    <p class="panel-description">
+                        Select monthly or yearly expenses.
+                    </p>
+                </div>
+
+                <div class="filter-controls">
+                    <select id="report-type">
+                        <option value="monthly">Monthly Report</option>
+                        <option value="yearly">Yearly Report</option>
+                    </select>
+
+                    <select id="report-period">
+                        <!-- Options added using JavaScript -->
+                    </select>
+                </div>
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <div class="report-summary">
+
+                <div class="summary-card">
+                    <p>Total Expenses</p>
+                    <h2 id="report-total">₹0.00</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Transactions</p>
+                    <h2 id="report-count">0</h2>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="report-charts">
+
+                <section class="panel chart-panel">
+                    <h2>Category-wise Expenses</h2>
+                    <p class="panel-description">
+                        See how your expenses are distributed.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel chart-panel">
+                    <h2>Expense Trend</h2>
+                    <p class="panel-description">
+                        Track your spending over time.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- EXPENSE TABLE -->
+            <section class="panel" id="expense-report">
+
+                <div class="report-heading">
+                    <div>
+                        <h2>Expense Breakdown</h2>
+                        <p class="panel-description">
+                            Date-wise and category-wise breakdown.
+                        </p>
+                    </div>
+
+                    <button type="button" id="download-pdf">
+                        Download PDF
+                    </button>
+                </div>
+
+                <p id="report-message"></p>
+
+                <div class="report-table-container">
+                    <table class="report-table">
+
+                        <thead id="report-head">
+                            <tr>
+                                <th>Loading report...</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="report-body"></tbody>
+
+                        <tfoot id="report-foot"></tfoot>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 ExpenseFlow | Personal Expense Tracker
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script src="{{ url_for('static', filename='reports.js') }}"></script>
+</body>
+</html>

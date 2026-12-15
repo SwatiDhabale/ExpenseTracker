@@ -83,6 +83,27 @@ def home():
     else:
             return render_template("home.html")
 
+@app.route("/transactions")
+def transactions():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "transactions.html",
+        username=session.get("username")
+    )
+
+
+@app.route("/reports")
+def reports():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "reports.html",
+        username=session.get("username")
+    )
+
 DEFAULT_CATEGORIES = ["Food", "Transport", "Housing", "Utilities", "Health", "Entertainment", "Other"]
 def login_required(function):
     @wraps(function)

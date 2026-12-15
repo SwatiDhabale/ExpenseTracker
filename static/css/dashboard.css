@@ -1,0 +1,593 @@
+
+/* =========================================
+   1. DASHBOARD MAIN LAYOUT
+========================================= */
+
+.dashboard-page {
+    background: linear-gradient(135deg, #f8f5fc, #e9dff5);
+    color: #382653;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard-page .dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-page main.main {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+
+/* =========================================
+   2. SIDEBAR
+========================================= */
+
+.dashboard-page .sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background: #e9dff5;
+    border-right: 1px solid #d8c6ed;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 5px 35px;
+    color: #4d3277;
+}
+
+.dashboard-page .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #6842a6;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.dashboard-page .menu-heading {
+    color: #80669f;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 10px 12px;
+}
+
+.dashboard-page .nav {
+    display: grid;
+    gap: 10px;
+}
+
+.dashboard-page .nav a {
+    text-decoration: none;
+    color: #594477;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.dashboard-page .nav a.active,
+.dashboard-page .nav a:hover {
+    background: #6842a6;
+    color: white;
+}
+
+.dashboard-page .side-footer {
+    margin-top: auto;
+    text-align: center;
+    color: #705a8c;
+    font-size: 12px;
+    padding-top: 25px;
+}
+
+/* =========================================
+   3. TOP HEADER
+========================================= */
+
+.dashboard-page .topbar {
+    min-height: 75px;
+    background: linear-gradient(110deg, #6842a6, #8968bd);
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: white;
+}
+
+.dashboard-page .topbar h2 {
+    font-size: 18px;
+    color: white;
+    margin: 0 0 5px;
+}
+
+.dashboard-page .topbar p {
+    font-size: 13px;
+    color: #eee5fa;
+    margin: 0;
+}
+
+.dashboard-page .logout-btn {
+    background: #eee5fa;
+    color: #6842a6;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dashboard-page .logout-btn:hover {
+    background: white;
+    color: #4d3277;
+}
+
+/* =========================================
+   4. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-page .content {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   5. WELCOME SECTION
+========================================= */
+
+.dashboard-page .welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .welcome-section h1 {
+    font-size: 28px;
+    color: #4d3277;
+    margin: 0 0 9px;
+    font-weight: 700;
+}
+
+.dashboard-page .welcome-section p {
+    color: #66547e;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.dashboard-page .welcome-icon {
+    width: 55px;
+    height: 55px;
+    background: #e5d5f5;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+/* =========================================
+   6. SUMMARY CARDS
+========================================= */
+
+.dashboard-page .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .summary-card {
+    background: linear-gradient(135deg, #6842a6, #9675c9);
+    color: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(103, 58, 183, 0.15);
+    min-width: 0;
+}
+
+.dashboard-page .card-two {
+    background: linear-gradient(135deg, #8060b4, #b092d7);
+}
+
+.dashboard-page .card-three {
+    background: linear-gradient(135deg, #7350a9, #a17dce);
+}
+
+.dashboard-page .card-four {
+    background: linear-gradient(135deg, #7959ad, #b18fd7);
+}
+
+.dashboard-page .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.98;
+}
+
+.dashboard-page .card-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.dashboard-page .card-amount {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 17px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .summary-card p {
+    font-size: 12px;
+    margin-top: 9px;
+    opacity: 0.95;
+}
+
+/* =========================================
+   7. COMMON PANELS
+========================================= */
+
+.dashboard-page .panel {
+    background: white;
+    border: 1px solid #e6dcf1;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(50, 30, 80, 0.05);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.dashboard-page .panel h2 {
+    color: #4d3277;
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.dashboard-page .panel-description {
+    color: #75658b;
+    font-size: 13px;
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   8. ANALYTICS SECTION
+========================================= */
+
+.dashboard-page .analytics-section {
+    margin-bottom: 25px;
+}
+
+.dashboard-page .section-heading {
+    margin-bottom: 18px;
+}
+
+.dashboard-page .section-heading h2 {
+    color: #4d3277;
+    font-size: 21px;
+    margin: 0;
+}
+
+.dashboard-page .section-heading p {
+    color: #66547e;
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.dashboard-page .analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-page .chart-panel {
+    min-width: 0;
+}
+
+.dashboard-page .chart-panel h3 {
+    color: #6842a6;
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.dashboard-page .chart-container {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+/* =========================================
+   9. ADD EXPENSE FORM
+========================================= */
+
+.dashboard-page .expense-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dashboard-page .form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #594477;
+}
+
+.dashboard-page .form-group input,
+.dashboard-page .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9c9eb;
+    border-radius: 8px;
+    background: #fcfaff;
+    font-size: 14px;
+    color: #302448;
+    box-sizing: border-box;
+}
+
+.dashboard-page .form-group input:focus,
+.dashboard-page .form-group select:focus {
+    outline: none;
+    border-color: #8968bd;
+    box-shadow: 0 0 0 3px rgba(128, 82, 199, 0.12);
+}
+
+.dashboard-page .add-btn {
+    grid-column: 1 / -1;
+    background: #6842a6;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dashboard-page .add-btn:hover {
+    background: #4d3277;
+}
+
+/* =========================================
+   10. MESSAGES
+========================================= */
+
+.dashboard-page #message {
+    margin-top: 14px;
+    color: #6842a6;
+    font-size: 13px;
+}
+
+/* =========================================
+   11. RECENT TRANSACTIONS TABLE
+========================================= */
+
+.dashboard-page .transaction-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-page .recent-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border: 1px solid #e6dcf1;
+    border-radius: 10px;
+}
+
+.dashboard-page .recent-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+    background: white;
+}
+
+.dashboard-page .recent-table th,
+.dashboard-page .recent-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #eeeaf5;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.dashboard-page .recent-table th {
+    background: #eee5f8;
+    color: #4d3277;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-page .recent-table td {
+    color: #493b5c;
+}
+
+.dashboard-page .recent-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-page .recent-table tbody tr:hover {
+    background: #faf7fd;
+}
+
+.dashboard-page .recent-table .recent-amount {
+    color: #6842a6;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-page .recent-table .empty-transactions {
+    text-align: center;
+    padding: 25px;
+    color: #75658b;
+}
+
+.dashboard-page .view-all-transactions {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: #eee5f8;
+    color: #6842a6;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.dashboard-page .view-all-transactions:hover {
+    background: #6842a6;
+    color: white;
+}
+
+/* =========================================
+   12. DASHBOARD FOOTER
+========================================= */
+
+.dashboard-page .dashboard-footer {
+    text-align: center;
+    color: #705e87;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* =========================================
+   13. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-page .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   14. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+
+    .dashboard-page .dashboard {
+        display: block;
+    }
+
+    .dashboard-page .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .dashboard-page .brand {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-page .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .nav a {
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .dashboard-page .side-footer {
+        display: none;
+    }
+
+    .dashboard-page .content {
+        padding: 20px 14px;
+    }
+
+    .dashboard-page .topbar {
+        padding: 15px;
+    }
+
+    .dashboard-page .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-page .chart-container {
+        height: 230px;
+    }
+}
+
+/* =========================================
+   15. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 500px) {
+
+    .dashboard-page .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .transaction-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-page .panel {
+        padding: 17px;
+    }
+
+    .dashboard-page .welcome-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .dashboard-page .topbar h2 {
+        font-size: 16px;
+    }
+
+    .dashboard-page .recent-table th,
+    .dashboard-page .recent-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
