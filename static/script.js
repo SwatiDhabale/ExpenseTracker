@@ -8,12 +8,12 @@ const categorySelect = document.getElementById("category");
 const expenseList = document.getElementById("expense-list");
 const totalExpenses = document.getElementById("total-expenses");
 const message = document.getElementById("message");
-
 let allExpenses = [];
 let monthlyChart = null;
 let categoryChart = null;
 
-
+let availableCategories = [];
+let aiExpenses = [];
 // =====================================
 // CURRENCY FORMATTING
 // =====================================
@@ -80,6 +80,7 @@ async function loadCategories() {
     }
 
     const categories = await response.json();
+    availableCategories = categories;
 
     categorySelect.innerHTML =
         '<option value="">Select category</option>';
@@ -466,6 +467,364 @@ expenseForm.addEventListener("submit", async function(event) {
 
         message.textContent =
             "Unable to connect to the backend.";
+    }
+});
+
+// =====================================
+// AI SMART EXPENSE ENTRY
+// =====================================
+
+const aiExpenseForm = document.getElementById("ai-expense-form");
+const aiExpenseText = document.getElementById("ai-expense-text");
+const aiExtractButton = document.getElementById("ai-extract-btn");
+const aiExpenseMessage = document.getElementById("ai-expense-message");
+const aiReviewSection = document.getElementById("ai-review-section");
+const aiExpenseList = document.getElementById("ai-expense-list");
+const aiExpenseTotal = document.getElementById("ai-expense-total");
+const aiSaveButton = document.getElementById("ai-save-expenses");
+
+
+// -------------------------------------
+// DISPLAY DETECTED EXPENSES
+// -------------------------------------
+
+function displayAIExpenses() {
+
+    aiExpenseList.innerHTML = "";
+
+    let total = 0;
+
+    if (aiExpenses.length === 0) {
+        aiReviewSection.hidden = true;
+        aiExpenseTotal.textContent = "0.00";
+        return;
+    }
+
+    aiExpenses.forEach((expense, index) => {
+
+        const row = document.createElement("tr");
+
+        // Description input
+        const descriptionCell = document.createElement("td");
+        const descriptionInput = document.createElement("input");
+
+        descriptionInput.type = "text";
+        descriptionInput.value = expense.description || "";
+        descriptionInput.dataset.index = index;
+        descriptionInput.dataset.field = "description";
+        descriptionInput.setAttribute("aria-label", "Expense description");
+
+        descriptionCell.appendChild(descriptionInput);
+
+        // Amount input
+        const amountCell = document.createElement("td");
+        const amountInput = document.createElement("input");
+
+        amountInput.type = "number";
+        amountInput.min = "0.01";
+        amountInput.step = "0.01";
+        amountInput.placeholder = "Enter amount";
+        amountInput.value = expense.amount ?? "";
+        amountInput.dataset.index = index;
+        amountInput.dataset.field = "amount";
+        amountInput.setAttribute("aria-label", "Expense amount");
+
+        amountCell.appendChild(amountInput);
+
+        const amount = Number(expense.amount);
+        if (Number.isFinite(amount) && amount > 0) {
+            total += amount;
+        }
+
+        // Category dropdown
+        const categoryCell = document.createElement("td");
+        const categorySelect = document.createElement("select");
+
+        categorySelect.dataset.index = index;
+        categorySelect.dataset.field = "category";
+        categorySelect.setAttribute("aria-label", "Expense category");
+
+        availableCategories.forEach(category => {
+
+            const option = document.createElement("option");
+
+            option.value = category.name;
+            option.textContent = category.name;
+
+            if (category.name === expense.category) {
+                option.selected = true;
+            }
+
+            categorySelect.appendChild(option);
+        });
+
+        categoryCell.appendChild(categorySelect);
+
+        // Remove button
+        const actionCell = document.createElement("td");
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.className = "ai-remove-btn";
+        removeButton.dataset.index = index;
+
+        actionCell.appendChild(removeButton);
+
+        row.append(
+            descriptionCell,
+            amountCell,
+            categoryCell,
+            actionCell
+        );
+
+        aiExpenseList.appendChild(row);
+    });
+
+    aiExpenseTotal.textContent = total.toFixed(2);
+
+    aiReviewSection.hidden = false;
+}
+
+
+// -------------------------------------
+// EDIT REVIEWED EXPENSES
+// -------------------------------------
+
+aiExpenseList.addEventListener("input", function(event) {
+
+    const field = event.target.dataset.field;
+    const index = Number(event.target.dataset.index);
+
+    if (!field || !Number.isInteger(index) || !aiExpenses[index]) {
+        return;
+    }
+
+    if (field === "description") {
+        aiExpenses[index].description = event.target.value;
+    }
+
+    if (field === "amount") {
+        aiExpenses[index].amount =
+            event.target.value === "" ? null : Number(event.target.value);
+
+        const amount = Number(aiExpenses[index].amount);
+
+        if (Number.isFinite(amount) && amount > 0) {
+            aiExpenseTotal.textContent = aiExpenses
+                .reduce((sum, expense) => {
+                    const value = Number(expense.amount);
+                    return sum + (
+                        Number.isFinite(value) && value > 0 ? value : 0
+                    );
+                }, 0)
+                .toFixed(2);
+        } else {
+            aiExpenseTotal.textContent = aiExpenses
+                .reduce((sum, expense) => {
+                    const value = Number(expense.amount);
+                    return sum + (
+                        Number.isFinite(value) && value > 0 ? value : 0
+                    );
+                }, 0)
+                .toFixed(2);
+        }
+    }
+});
+
+
+// Update category selection
+aiExpenseList.addEventListener("change", function(event) {
+
+    const field = event.target.dataset.field;
+    const index = Number(event.target.dataset.index);
+
+    if (
+        field === "category" &&
+        Number.isInteger(index) &&
+        aiExpenses[index]
+    ) {
+        aiExpenses[index].category = event.target.value;
+    }
+});
+
+
+// -------------------------------------
+// REMOVE DETECTED EXPENSE
+// -------------------------------------
+
+aiExpenseList.addEventListener("click", function(event) {
+
+    const removeButton = event.target.closest(".ai-remove-btn");
+
+    if (!removeButton) {
+        return;
+    }
+
+    const index = Number(removeButton.dataset.index);
+
+    if (!Number.isInteger(index) || index < 0 || index >= aiExpenses.length) {
+        return;
+    }
+
+    aiExpenses.splice(index, 1);
+
+    displayAIExpenses();
+
+    aiExpenseMessage.textContent = "Expense removed successfully.";
+});
+
+
+// -------------------------------------
+// EXTRACT EXPENSES USING GEMINI
+// -------------------------------------
+
+aiExpenseForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const text = aiExpenseText.value.trim();
+
+    if (!text) {
+        aiExpenseMessage.textContent = "Please describe your expenses.";
+        return;
+    }
+
+    aiExtractButton.disabled = true;
+    aiExpenseMessage.textContent = "AI is analysing your expenses...";
+
+    try {
+
+        const response = await fetch("/api/ai/parse-expenses", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({ text: text })
+        });
+
+        if (!await checkLogin(response)) return;
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Expense extraction failed.");
+        }
+
+        if (!Array.isArray(result.expenses) || result.expenses.length === 0) {
+            throw new Error("No expenses were identified.");
+        }
+
+        aiExpenses = result.expenses.map(expense => ({
+            description: expense.description || "",
+            amount: expense.amount ?? null,
+            category: expense.category || "Other"
+        }));
+
+        displayAIExpenses();
+
+        aiExpenseMessage.textContent =
+            `${aiExpenses.length} expenses identified. Please review them before saving.`;
+
+    } catch (error) {
+
+        console.error("AI extraction error:", error);
+
+        aiExpenseMessage.textContent = error.message;
+
+    } finally {
+
+        aiExtractButton.disabled = false;
+    }
+});
+
+
+// -------------------------------------
+// SAVE REVIEWED EXPENSES
+// -------------------------------------
+
+aiSaveButton.addEventListener("click", async function() {
+
+    if (aiExpenses.length === 0) {
+        aiExpenseMessage.textContent = "No expenses available to save.";
+        return;
+    }
+
+    // Validate every expense before sending it.
+    for (const expense of aiExpenses) {
+
+        if (!expense.description.trim()) {
+            aiExpenseMessage.textContent =
+                "Please enter a description for every expense.";
+            return;
+        }
+
+        const amount = Number(expense.amount);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            aiExpenseMessage.textContent =
+                "Please enter a valid amount for every expense.";
+            return;
+        }
+
+        if (!availableCategories.some(
+            category => category.name === expense.category
+        )) {
+            aiExpenseMessage.textContent =
+                "Please select a valid category for every expense.";
+            return;
+        }
+    }
+
+    aiSaveButton.disabled = true;
+    aiExpenseMessage.textContent = "Saving your expenses...";
+
+    try {
+
+        const response = await fetch("/api/expenses/bulk", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                expenses: aiExpenses
+            })
+        });
+
+        if (!await checkLogin(response)) return;
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not save expenses.");
+        }
+
+        aiExpenseMessage.textContent =
+            `${result.saved_count} expenses saved successfully!`;
+
+        aiExpenses = [];
+
+        displayAIExpenses();
+
+        aiExpenseForm.reset();
+
+        await loadExpenses();
+
+    } catch (error) {
+
+        console.error("AI save error:", error);
+
+        aiExpenseMessage.textContent = error.message;
+
+    } finally {
+
+        aiSaveButton.disabled = false;
     }
 });
 
